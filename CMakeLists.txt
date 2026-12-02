@@ -14,6 +14,10 @@ set(LIB_HEADERS
 
 add_library(udp-discovery STATIC ${LIB_SOURCES} ${LIB_HEADERS})
 
+if(WIN32)
+	target_link_libraries(udp-discovery ws2_32 iphlpapi)
+endif(WIN32)
+
 if(BUILD_EXAMPLE OR BUILD_TOOL)
 	if(APPLE)
 	elseif(UNIX)
